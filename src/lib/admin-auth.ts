@@ -6,24 +6,36 @@ import { NextResponse } from "next/server";
 const COOKIE_NAME = "kcym_admin_session";
 const MAX_AGE_SECONDS = 60 * 60 * 12;
 
-function adminUsername() {
-  return (process.env.ADMIN_USERNAME?.trim() || "admin").toLowerCase();
+function readRequiredEnv(name: "ADMIN_USERNAME" | "ADMIN_PASSWORD" | "ADMIN_SESSION_SECRET") {
+  return process.env[name]?.trim() || "";
 }
 
-function adminPassword() {
-  // Local/mock fallback when secret is unset on this VM.
-  return process.env.ADMIN_PASSWORD?.trim() || "jinglebakes2026";
-}
-
-function sessionSecret() {
-  return (
-    process.env.ADMIN_SESSION_SECRET?.trim() ||
-    "local-dev-only-kcym-vaduthala-session"
+export function isAdminConfigured() {
+  return Boolean(
+    readRequiredEnv("ADMIN_USERNAME") &&
+      readRequiredEnv("ADMIN_PASSWORD") &&
+      readRequiredEnv("ADMIN_SESSION_SECRET"),
   );
 }
 
+function adminUsername() {
+  return readRequiredEnv("ADMIN_USERNAME").toLowerCase();
+}
+
+function adminPassword() {
+  return readRequiredEnv("ADMIN_PASSWORD");
+}
+
+function sessionSecret() {
+  return readRequiredEnv("ADMIN_SESSION_SECRET");
+}
+
 function sign(value: string) {
-  return createHmac("sha256", sessionSecret()).update(value).digest("base64url");
+  const secret = sessionSecret();
+  if (!secret) {
+    throw new Error("ADMIN_SESSION_SECRET is not configured");
+  }
+  return createHmac("sha256", secret).update(value).digest("base64url");
 }
 
 function encodeSession(username: string) {
@@ -38,11 +50,17 @@ function encodeSession(username: string) {
 }
 
 function decodeSession(token: string | undefined) {
-  if (!token) return null;
+  if (!token || !isAdminConfigured()) return null;
   const [payload, signature] = token.split(".");
   if (!payload || !signature) return null;
 
-  const expected = sign(payload);
+  let expected: string;
+  try {
+    expected = sign(payload);
+  } catch {
+    return null;
+  }
+
   const left = Buffer.from(signature);
   const right = Buffer.from(expected);
   if (left.length !== right.length || !timingSafeEqual(left, right)) {
@@ -63,17 +81,32 @@ function decodeSession(token: string | undefined) {
 }
 
 export function verifyAdminCredentials(username: string, password: string) {
-  const userOk = username.trim().toLowerCase() === adminUsername();
-  const pass = password;
-  const expected = adminPassword();
-  const left = Buffer.from(pass);
-  const right = Buffer.from(expected);
+  if (!isAdminConfigured()) return false;
+
+  const expectedUser = adminUsername();
+  const expectedPass = adminPassword();
+  const providedUser = username.trim().toLowerCase();
+  const providedPass = password;
+
+  const userLeft = Buffer.from(providedUser);
+  const userRight = Buffer.from(expectedUser);
+  const userOk =
+    userLeft.length === userRight.length &&
+    timingSafeEqual(userLeft, userRight);
+
+  const passLeft = Buffer.from(providedPass);
+  const passRight = Buffer.from(expectedPass);
   const passOk =
-    left.length === right.length && timingSafeEqual(left, right);
+    passLeft.length === passRight.length &&
+    timingSafeEqual(passLeft, passRight);
+
   return userOk && passOk;
 }
 
 export function createAdminSessionCookie(username: string) {
+  if (!isAdminConfigured()) {
+    throw new Error("Admin is not configured");
+  }
   const token = encodeSession(username.trim().toLowerCase());
   return {
     name: COOKIE_NAME,

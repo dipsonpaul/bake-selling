@@ -43,7 +43,7 @@ export function AdminLoginForm() {
       <div className="space-y-1">
         <h1 className="font-display text-3xl tracking-tight">Admin login</h1>
         <p className="text-sm text-muted-foreground">
-          Only organizers with the admin password can open orders and edit cakes.
+          Use the admin username and password you saved for this app.
         </p>
       </div>
 
