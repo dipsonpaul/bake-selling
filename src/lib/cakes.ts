@@ -8,8 +8,7 @@ export const cakes: Cake[] = [
     price: 1499,
     serves: "8–10",
     flavor: "Chocolate",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/cocoa.jpg",
     popular: true,
   },
   {
@@ -19,8 +18,7 @@ export const cakes: Cake[] = [
     price: 1699,
     serves: "10–12",
     flavor: "Red Velvet",
-    image:
-      "https://images.unsplash.com/photo-1616541823729-00fe5bb4d8c0?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/ruby.jpg",
     popular: true,
   },
   {
@@ -30,8 +28,7 @@ export const cakes: Cake[] = [
     price: 1299,
     serves: "8–10",
     flavor: "Vanilla",
-    image:
-      "https://images.unsplash.com/photo-1464349095439-e68fc772b17a?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/vanilla.jpg",
   },
   {
     id: "mango-lata",
@@ -40,8 +37,7 @@ export const cakes: Cake[] = [
     price: 1599,
     serves: "8–10",
     flavor: "Mango",
-    image:
-      "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/mango.jpg",
     popular: true,
   },
   {
@@ -51,8 +47,7 @@ export const cakes: Cake[] = [
     price: 1549,
     serves: "10–12",
     flavor: "Chocolate Cherry",
-    image:
-      "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/black-forest.jpg",
   },
   {
     id: "butterscotch-crisp",
@@ -61,8 +56,7 @@ export const cakes: Cake[] = [
     price: 1399,
     serves: "8–10",
     flavor: "Butterscotch",
-    image:
-      "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=1200&q=80",
+    image: "/cakes/butterscotch.jpg",
   },
 ];
 

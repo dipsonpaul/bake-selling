@@ -10,7 +10,7 @@ export default function HomePage() {
     <div>
       <section className="relative min-h-[88vh] overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1486427944299-d1955d23b336?auto=format&fit=crop&w=2000&q=80"
+          src="/cakes/hero2.jpg"
           alt="Layered celebration cake with soft frosting"
           fill
           priority
