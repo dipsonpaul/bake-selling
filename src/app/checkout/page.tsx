@@ -15,7 +15,6 @@ import { Textarea } from "@/components/ui/textarea";
 type FormState = {
   customerName: string;
   phone: string;
-  email: string;
   address: string;
   deliveryDate: string;
   notes: string;
@@ -24,7 +23,6 @@ type FormState = {
 const initialForm: FormState = {
   customerName: "",
   phone: "",
-  email: "",
   address: "",
   deliveryDate: "",
   notes: "",
@@ -67,6 +65,7 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          email: "",
           items: items.map((item) => ({
             cakeId: item.cakeId,
             quantity: item.quantity,
@@ -84,6 +83,7 @@ export default function CheckoutPage() {
       }
 
       clearCart();
+      window.dispatchEvent(new Event("jingle-bakes:navigate-start"));
       router.push(`/order-success?id=${encodeURIComponent(payload.order.id)}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -121,7 +121,7 @@ export default function CheckoutPage() {
                 placeholder="Priya Sharma"
               />
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="phone">Phone</Label>
               <Input
                 id="phone"
@@ -132,18 +132,6 @@ export default function CheckoutPage() {
                   setForm((current) => ({ ...current, phone: event.target.value }))
                 }
                 placeholder="98765 43210"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email (optional)</Label>
-              <Input
-                id="email"
-                type="email"
-                value={form.email}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, email: event.target.value }))
-                }
-                placeholder="you@email.com"
               />
             </div>
             <div className="space-y-2 sm:col-span-2">

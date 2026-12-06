@@ -3,6 +3,7 @@ import { Fraunces, Sora } from "next/font/google";
 import { CartProvider } from "@/lib/cart-context";
 import { ToastProvider } from "@/components/toast-context";
 import { FloatingCart } from "@/components/floating-cart";
+import { NavigationLoader } from "@/components/navigation-loader";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({
         <CartProvider>
           <ToastProvider>
             <SiteHeader />
+            <NavigationLoader />
             <main className="pb-28">{children}</main>
             <FloatingCart />
           </ToastProvider>
