@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 
 export function SiteHeader() {
@@ -11,8 +12,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-[hsl(20_33%_97%/0.85)] backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="group flex items-baseline gap-2">
-          <span className="font-display text-2xl tracking-tight text-foreground transition-colors group-hover:text-primary">
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 sm:gap-3"
+          aria-label="KCYM Vaduthala home"
+        >
+          <BrandLogo size={40} priority className="ring-1 ring-border/70" />
+          <span className="font-display text-xl tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
             KCYM Vaduthala
           </span>
         </Link>

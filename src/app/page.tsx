@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cakes } from "@/lib/cakes";
+import { BrandLogo } from "@/components/brand-logo";
 import { CakeCard } from "@/components/cake-card";
 import { Button } from "@/components/ui/button";
 
@@ -22,7 +23,14 @@ export default function HomePage() {
 
         <div className="relative mx-auto flex min-h-[88vh] w-full max-w-6xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6 sm:pb-20">
           <div className="max-w-xl space-y-5 text-white">
-            <p className="reveal-fade font-display text-5xl leading-none tracking-tight sm:text-7xl">
+            <div className="reveal-fade float-soft">
+              <BrandLogo
+                size={96}
+                priority
+                className="ring-2 ring-white/40 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)]"
+              />
+            </div>
+            <p className="reveal-up font-display text-5xl leading-none tracking-tight sm:text-7xl">
               KCYM Vaduthala
             </p>
             <h1 className="reveal-up text-2xl font-medium leading-snug sm:text-3xl">
