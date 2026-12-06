@@ -14,8 +14,8 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <Image
-      src="/brand/kcym-vaduthala-logo.jpg"
-      alt="KCYM Vaduthala logo"
+      src="/brand/kcym-official-mark.jpg"
+      alt="KCYM Sacred Heart Church Vaduthala logo"
       width={size}
       height={size}
       priority={priority}

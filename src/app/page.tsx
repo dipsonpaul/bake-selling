@@ -1,25 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cakes } from "@/lib/cakes";
+import { cakes, CONTACT_PHONES, ORDER_DEADLINE } from "@/lib/cakes";
 import { BrandLogo } from "@/components/brand-logo";
 import { CakeCard } from "@/components/cake-card";
 import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
+  const deadlineLabel = new Date(`${ORDER_DEADLINE}T00:00:00+05:30`).toLocaleDateString(
+    "en-IN",
+    { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" },
+  );
+
   return (
     <div>
       <section className="relative min-h-[88vh] overflow-hidden">
         <Image
-          src="/cakes/hero2.jpg"
-          alt="Layered celebration cake with soft frosting"
+          src="/cakes/hero-jingle.jpg"
+          alt="Jingle Bakes Christmas cake flyer from KCYM Vaduthala"
           fill
           priority
-          className="object-cover"
+          className="object-cover object-top"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[rgba(36,18,16,0.78)] via-[rgba(36,18,16,0.45)] to-[rgba(36,18,16,0.18)]" />
-        <div className="texture-grid absolute inset-0 opacity-30 mix-blend-soft-light" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[rgba(70,8,12,0.88)] via-[rgba(70,8,12,0.72)] to-[rgba(70,8,12,0.35)]" />
 
         <div className="relative mx-auto flex min-h-[88vh] w-full max-w-6xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6 sm:pb-20">
           <div className="max-w-xl space-y-5 text-white">
@@ -31,17 +35,17 @@ export default function HomePage() {
               />
             </div>
             <p className="reveal-up font-display text-5xl leading-none tracking-tight sm:text-7xl">
-              KCYM Vaduthala
+              Jingle Bakes
             </p>
             <h1 className="reveal-up text-2xl font-medium leading-snug sm:text-3xl">
-              Cake selling for celebrations, baked fresh to order.
+              Christmas cakes from KCYM Sacred Heart Church, Vaduthala.
             </h1>
             <p
-              className="reveal-up max-w-md text-base text-white/80 sm:text-lg"
+              className="reveal-up max-w-md text-base text-white/85 sm:text-lg"
               style={{ animationDelay: "120ms" }}
             >
-              Choose a cake, place your order online, and every sale is saved to
-              Excel for KCYM Vaduthala records.
+              Pre-order online before {deadlineLabel}. Every sale is saved to the
+              unit Excel sheet for easy tracking.
             </p>
             <div
               className="reveal-up flex flex-wrap gap-3 pt-2"
@@ -59,7 +63,9 @@ export default function HomePage() {
                 variant="outline"
                 className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/cart">View cart</Link>
+                <a href={`https://wa.me/91${CONTACT_PHONES[0].href.replace("tel:", "")}`}>
+                  WhatsApp order
+                </a>
               </Button>
             </div>
           </div>
@@ -68,13 +74,15 @@ export default function HomePage() {
 
       <section id="menu" className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="mb-10 max-w-2xl space-y-3">
-          <p className="text-xs uppercase tracking-[0.2em] text-primary">Today&apos;s menu</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-primary">
+            Jingle Bakes menu
+          </p>
           <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
-            Cakes ready to sell
+            Christmas cakes to pre-order
           </h2>
           <p className="text-muted-foreground">
-            Choose a flavor, add it to your cart, and checkout. Each completed
-            order is appended to your Excel workbook.
+            Order before {deadlineLabel}. Or call{" "}
+            {CONTACT_PHONES.map((phone) => phone.label).join(" / ")}.
           </p>
         </div>
 
@@ -95,18 +103,19 @@ export default function HomePage() {
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-14 sm:grid-cols-[1.2fr_0.8fr] sm:px-6">
           <div className="space-y-3">
             <h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-              Orders live in Excel
+              Where is the Excel sheet?
             </h2>
             <p className="max-w-xl text-muted-foreground">
-              When a customer checks out, KCYM Vaduthala writes the order into
-              <span className="font-medium text-foreground"> data/orders.xlsx</span>.
-              Download the full workbook anytime from the Orders page.
+              Orders are stored in{" "}
+              <span className="font-medium text-foreground">data/orders.xlsx</span>{" "}
+              on the server. Open Orders and click Download orders to get the
+              sheet on your phone or computer.
             </p>
           </div>
           <div className="flex items-end justify-start sm:justify-end">
             <Button asChild size="lg">
               <Link href="/orders">
-                Open order sheet
+                Open Excel orders
                 <ArrowRight className="size-4" />
               </Link>
             </Button>

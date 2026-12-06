@@ -1,42 +1,25 @@
-# KCYM Vaduthala Cake Selling
+# Jingle Bakes — KCYM Vaduthala
 
-A cake selling website for KCYM Vaduthala. Customers browse cakes, add them to a cart, and place delivery orders. Every order is stored in an Excel workbook.
+Christmas cake pre-order site for KCYM Sacred Heart Church, Vaduthala. Customers browse cakes, checkout online, and every order is stored in an Excel workbook.
 
-## Features
-
-- Cake menu with cart and checkout
-- Orders appended to `data/orders.xlsx`
-- Product catalog written to `data/products.xlsx`
-- Orders page with Excel download for unit records
-
-## Run locally
-
-```bash
-npm install
-npm run dev -- --port 4317
-```
-
-Open [http://localhost:4317](http://localhost:4317).
-
-## Excel storage
+## Excel sheet
 
 | File | Purpose |
 | --- | --- |
 | `data/orders.xlsx` | One row per customer order |
 | `data/products.xlsx` | Cake catalog snapshot |
 
-Download from the site:
+Download from **Orders → Download orders** (signed-in private/team viewers only).
 
-- Orders: `/api/orders/export`
-- Products: `/api/products/export`
-
-Or open the Orders page and use the download buttons.
-
-## Scripts
+## Run locally
 
 ```bash
-npm run dev      # development server
-npm run build    # production build
-npm run start    # run production build
-npm run lint     # lint
+npm install
+npm run dev
 ```
+
+Open [http://localhost:4317](http://localhost:4317). Locally, Cursor identity is simulated so order APIs work in development.
+
+## Publish notes
+
+Publish as **private** or **team** so order APIs and Excel downloads require Cursor sign-in. Public publish would leave customer records unprotected.

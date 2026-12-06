@@ -17,9 +17,9 @@ const body = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "KCYM Vaduthala | Cake selling",
+  title: "Jingle Bakes | KCYM Vaduthala",
   description:
-    "Order cakes from KCYM Vaduthala. Browse the menu, checkout online, and every sale is saved to Excel for unit records.",
+    "Pre-order Christmas cakes from KCYM Sacred Heart Church Vaduthala. Jingle Bakes orders are saved to Excel for unit records.",
 };
 
 export default function RootLayout({

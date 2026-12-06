@@ -4,6 +4,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
+import { ORDER_DEADLINE } from "@/lib/cakes";
 import { formatInr } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,6 +41,7 @@ export default function CheckoutPage() {
     date.setDate(date.getDate() + 1);
     return date.toISOString().slice(0, 10);
   }, []);
+  const maxDate = ORDER_DEADLINE;
 
   if (items.length === 0) {
     return (
@@ -94,7 +96,7 @@ export default function CheckoutPage() {
         <div className="mb-8 space-y-2">
           <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Checkout</h1>
           <p className="text-muted-foreground">
-            Tell us where to deliver. This order will be saved into your Excel sheet.
+            Pre-order before 20 December. This order is saved into the unit Excel sheet.
           </p>
         </div>
 
@@ -163,6 +165,7 @@ export default function CheckoutPage() {
                 type="date"
                 required
                 min={minDate}
+                max={maxDate}
                 value={form.deliveryDate}
                 onChange={(event) =>
                   setForm((current) => ({

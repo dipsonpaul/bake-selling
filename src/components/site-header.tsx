@@ -15,11 +15,11 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group flex items-center gap-2.5 sm:gap-3"
-          aria-label="KCYM Vaduthala home"
+          aria-label="Jingle Bakes home"
         >
           <BrandLogo size={40} priority className="ring-1 ring-border/70" />
           <span className="font-display text-xl tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
-            KCYM Vaduthala
+            Jingle Bakes
           </span>
         </Link>
 

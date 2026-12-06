@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Download, FileSpreadsheet } from "lucide-react";
+import { getIdentity } from "../../../cursor/identity";
 import { listOrders } from "@/lib/excel-store";
 import { formatInr } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,25 @@ import { Badge } from "@/components/ui/badge";
 export const dynamic = "force-dynamic";
 
 export default async function OrdersPage() {
+  const headerList = await headers();
+  const identity = await getIdentity(headerList);
+
+  if (!identity.verified) {
+    return (
+      <div className="mx-auto flex min-h-[70vh] w-full max-w-2xl flex-col items-start justify-center gap-4 px-4 py-16 sm:px-6">
+        <h1 className="font-display text-4xl tracking-tight">Orders are private</h1>
+        <p className="text-muted-foreground">
+          Sign in through Cursor to view customer orders and download the Excel
+          sheet. Publish this app as private or team so only your unit can open
+          these records.
+        </p>
+        <Button asChild>
+          <Link href="/">Back to Jingle Bakes</Link>
+        </Button>
+      </div>
+    );
+  }
+
   let orders: Awaited<ReturnType<typeof listOrders>> = [];
   let loadError: string | null = null;
 
@@ -26,12 +47,13 @@ export default async function OrdersPage() {
             KCYM Vaduthala records
           </p>
           <h1 className="font-display text-4xl tracking-tight sm:text-5xl">
-            Orders in Excel
+            Orders Excel sheet
           </h1>
           <p className="max-w-2xl text-muted-foreground">
             Every checkout appends a row to{" "}
-            <span className="font-medium text-foreground">data/orders.xlsx</span>.
-            Download the workbook anytime for accounts or delivery planning.
+            <span className="font-medium text-foreground">data/orders.xlsx</span>{" "}
+            on the server. Use Download orders to save that workbook on your
+            computer.
           </p>
         </div>
 
@@ -61,7 +83,7 @@ export default async function OrdersPage() {
         <div className="rounded-2xl border border-dashed border-border bg-white/70 p-8">
           <h2 className="font-display text-2xl tracking-tight">No orders yet</h2>
           <p className="mt-2 text-muted-foreground">
-            Place a cake order from the shop and it will show up here and in Excel.
+            Place a Jingle Bakes order and it will show up here and in Excel.
           </p>
           <Button asChild className="mt-5">
             <Link href="/#menu">Go to menu</Link>
