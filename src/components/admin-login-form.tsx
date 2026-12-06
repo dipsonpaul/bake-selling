@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -76,7 +77,14 @@ export function AdminLoginForm() {
       ) : null}
 
       <Button type="submit" className="w-full" size="lg" disabled={loading}>
-        {loading ? "Checking…" : "Open admin"}
+        {loading ? (
+          <>
+            <Loader2 className="size-4 animate-spin" />
+            Checking…
+          </>
+        ) : (
+          "Open admin"
+        )}
       </Button>
     </form>
   );

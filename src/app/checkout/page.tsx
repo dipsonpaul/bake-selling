@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { ORDER_DEADLINE } from "@/lib/default-cakes";
 import { formatInr } from "@/lib/utils";
@@ -199,7 +200,14 @@ export default function CheckoutPage() {
           ) : null}
 
           <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
-            {submitting ? "Finishing order…" : "Finish order"}
+            {submitting ? (
+              <>
+                <Loader2 className="size-4 animate-spin" />
+                Finishing order…
+              </>
+            ) : (
+              "Finish order"
+            )}
           </Button>
         </form>
       </div>

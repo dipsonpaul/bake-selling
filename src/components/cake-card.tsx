@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Loader2, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { Cake } from "@/lib/types";
 import { useCart } from "@/lib/cart-context";
 import { useToast } from "@/components/toast-context";
@@ -11,27 +11,26 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export function CakeCard({ cake }: { cake: Cake }) {
-  const { addItem, getQuantity } = useCart();
+  const { addItem, updateQuantity, getQuantity } = useCart();
   const { showToast } = useToast();
-  const [qty, setQty] = useState(1);
-  const [justAdded, setJustAdded] = useState(false);
+  const [adding, setAdding] = useState(false);
   const inCart = getQuantity(cake.id);
+  const showQty = inCart > 0;
 
-  useEffect(() => {
-    if (!justAdded) return;
-    const timer = window.setTimeout(() => setJustAdded(false), 1600);
-    return () => window.clearTimeout(timer);
-  }, [justAdded]);
-
-  function handleAdd() {
-    addItem(cake, qty);
-    setJustAdded(true);
+  async function handleAdd() {
+    setAdding(true);
+    await new Promise((resolve) => window.setTimeout(resolve, 280));
+    addItem(cake, 1);
     showToast({
-      message: `${cake.name} ×${qty} added to cart`,
+      message: `${cake.name} added to cart`,
       href: "/cart",
       hrefLabel: "Finish order in cart →",
     });
-    setQty(1);
+    setAdding(false);
+  }
+
+  function changeQty(next: number) {
+    updateQuantity(cake.id, next);
   }
 
   return (
@@ -74,50 +73,52 @@ export function CakeCard({ cake }: { cake: Cake }) {
           </p>
         </div>
 
-        <div className="mt-auto space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-medium text-foreground">Quantity</p>
-            <div className="flex items-center rounded-lg border border-border bg-background">
+        <div className="mt-auto">
+          {showQty ? (
+            <div className="flex h-11 items-center justify-between rounded-xl border border-border bg-background px-2">
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                onClick={() => setQty((value) => Math.max(1, value - 1))}
+                onClick={() => changeQty(inCart - 1)}
                 aria-label="Decrease quantity"
               >
                 <Minus className="size-4" />
               </Button>
-              <span className="w-8 text-center text-sm font-semibold">{qty}</span>
+              <span className="min-w-10 text-center text-sm font-semibold">
+                {inCart}
+              </span>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                onClick={() => setQty((value) => Math.min(20, value + 1))}
+                onClick={() => changeQty(Math.min(20, inCart + 1))}
                 aria-label="Increase quantity"
               >
                 <Plus className="size-4" />
               </Button>
             </div>
-          </div>
-
-          <Button
-            className="w-full"
-            size="lg"
-            onClick={handleAdd}
-            aria-label={`Add ${qty} ${cake.name} to cart`}
-          >
-            {justAdded ? (
-              <>
-                <Check className="size-4" />
-                Added
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="size-4" />
-                Add {qty} to cart
-              </>
-            )}
-          </Button>
+          ) : (
+            <Button
+              className="w-full"
+              size="lg"
+              onClick={handleAdd}
+              disabled={adding}
+              aria-label={`Add ${cake.name} to cart`}
+            >
+              {adding ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Adding…
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="size-4" />
+                  Add to cart
+                </>
+              )}
+            </Button>
+          )}
         </div>
       </div>
     </article>
