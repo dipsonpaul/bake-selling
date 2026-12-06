@@ -13,7 +13,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="group flex items-baseline gap-2">
           <span className="font-display text-2xl tracking-tight text-foreground transition-colors group-hover:text-primary">
-            Bloom & Batter
+            KCYM Vaduthala
           </span>
         </Link>
 

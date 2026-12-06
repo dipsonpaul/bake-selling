@@ -23,7 +23,7 @@ export default async function OrdersPage() {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <p className="text-xs uppercase tracking-[0.2em] text-primary">
-            Bakery records
+            KCYM Vaduthala records
           </p>
           <h1 className="font-display text-4xl tracking-tight sm:text-5xl">
             Orders in Excel

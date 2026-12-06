@@ -23,17 +23,17 @@ export default function HomePage() {
         <div className="relative mx-auto flex min-h-[88vh] w-full max-w-6xl flex-col justify-end px-4 pb-16 pt-24 sm:px-6 sm:pb-20">
           <div className="max-w-xl space-y-5 text-white">
             <p className="reveal-fade font-display text-5xl leading-none tracking-tight sm:text-7xl">
-              Bloom & Batter
+              KCYM Vaduthala
             </p>
             <h1 className="reveal-up text-2xl font-medium leading-snug sm:text-3xl">
-              Celebration cakes, baked to order and delivered fresh.
+              Cake selling for celebrations, baked fresh to order.
             </h1>
             <p
               className="reveal-up max-w-md text-base text-white/80 sm:text-lg"
               style={{ animationDelay: "120ms" }}
             >
-              Pick a cake, place your order online, and we save every sale to
-              Excel for easy bakery records.
+              Choose a cake, place your order online, and every sale is saved to
+              Excel for KCYM Vaduthala records.
             </p>
             <div
               className="reveal-up flex flex-wrap gap-3 pt-2"
@@ -90,7 +90,7 @@ export default function HomePage() {
               Orders live in Excel
             </h2>
             <p className="max-w-xl text-muted-foreground">
-              When a customer checks out, Bloom & Batter writes the order into
+              When a customer checks out, KCYM Vaduthala writes the order into
               <span className="font-medium text-foreground"> data/orders.xlsx</span>.
               Download the full workbook anytime from the Orders page.
             </p>

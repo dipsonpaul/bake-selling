@@ -17,9 +17,9 @@ const body = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "Bloom & Batter | Fresh cakes to order",
+  title: "KCYM Vaduthala | Cake selling",
   description:
-    "Order celebration cakes from Bloom & Batter. Browse the menu, checkout online, and every order is saved to Excel for your bakery records.",
+    "Order cakes from KCYM Vaduthala. Browse the menu, checkout online, and every sale is saved to Excel for unit records.",
 };
 
 export default function RootLayout({

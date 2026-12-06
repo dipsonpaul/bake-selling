@@ -64,7 +64,7 @@ export async function POST(request: Request) {
   }
 
   const order: Order = {
-    id: `BB-${Date.now().toString(36).toUpperCase()}`,
+    id: `KV-${Date.now().toString(36).toUpperCase()}`,
     createdAt: new Date().toISOString(),
     customerName,
     phone,

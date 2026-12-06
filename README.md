@@ -1,13 +1,13 @@
-# Bloom & Batter
+# KCYM Vaduthala Cake Selling
 
-A cake selling website. Customers browse cakes, add them to a cart, and place delivery orders. Every order is stored in an Excel workbook.
+A cake selling website for KCYM Vaduthala. Customers browse cakes, add them to a cart, and place delivery orders. Every order is stored in an Excel workbook.
 
 ## Features
 
 - Cake menu with cart and checkout
 - Orders appended to `data/orders.xlsx`
 - Product catalog written to `data/products.xlsx`
-- Orders page with Excel download for bakery records
+- Orders page with Excel download for unit records
 
 ## Run locally
 

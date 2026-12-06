@@ -8,7 +8,7 @@ export async function GET() {
     headers: {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "Content-Disposition": 'attachment; filename="bloom-batter-orders.xlsx"',
+      "Content-Disposition": 'attachment; filename="kcym-vaduthala-orders.xlsx"',
       "Cache-Control": "no-store",
     },
   });

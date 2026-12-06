@@ -53,7 +53,7 @@ export async function ensureProductWorkbook() {
   if (await fileExists(PRODUCTS_FILE)) return PRODUCTS_FILE;
 
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Bloom & Batter";
+  workbook.creator = "KCYM Vaduthala";
   const sheet = workbook.addWorksheet("Products");
   sheet.columns = [
     { header: "Product ID", key: "id", width: 22 },
@@ -84,7 +84,7 @@ export async function ensureProductWorkbook() {
 
 async function createEmptyOrdersWorkbook() {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "Bloom & Batter";
+  workbook.creator = "KCYM Vaduthala";
   const sheet = workbook.addWorksheet("Orders");
   sheet.columns = ORDER_HEADERS.map((header) => ({
     header,

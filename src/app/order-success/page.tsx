@@ -18,7 +18,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
           Order placed
         </h1>
         <p className="text-muted-foreground">
-          Thanks for ordering from Bloom & Batter.
+          Thanks for ordering from KCYM Vaduthala.
           {orderId ? (
             <>
               {" "}
@@ -26,7 +26,7 @@ export default async function OrderSuccessPage({ searchParams }: Props) {
               <span className="font-semibold text-foreground">{orderId}</span>.
             </>
           ) : null}{" "}
-          It has been appended to the bakery Excel workbook.
+          It has been appended to the KCYM Vaduthala Excel workbook.
         </p>
       </div>
       <div className="flex flex-wrap gap-3">
