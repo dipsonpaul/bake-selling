@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Sora } from "next/font/google";
 import { CartProvider } from "@/lib/cart-context";
 import { ToastProvider } from "@/components/toast-context";
-import { MobileNav } from "@/components/mobile-nav";
+import { FloatingCart } from "@/components/floating-cart";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -35,8 +35,8 @@ export default function RootLayout({
         <CartProvider>
           <ToastProvider>
             <SiteHeader />
-            <main className="pb-24 md:pb-0">{children}</main>
-            <MobileNav />
+            <main className="pb-28">{children}</main>
+            <FloatingCart />
           </ToastProvider>
         </CartProvider>
       </body>
