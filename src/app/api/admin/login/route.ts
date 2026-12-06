@@ -8,15 +8,18 @@ import { clientKeyFromRequest, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
+function isPublishedHost() {
+  return Boolean(
+    process.env.CURSOR_APP_ID?.trim() || process.env.VERCEL?.trim(),
+  );
+}
+
 export async function POST(request: Request) {
   if (!isAdminConfigured()) {
-    return NextResponse.json(
-      {
-        error:
-          "Admin login is not configured yet. Add ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET, then republish.",
-      },
-      { status: 503 },
-    );
+    const error = isPublishedHost()
+      ? "Admin secrets are missing on the published app. Check ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET, then republish."
+      : "This preview cannot use your saved admin secrets. Confirm publish, then open /admin on the live app and sign in with the username and password you saved.";
+    return NextResponse.json({ error }, { status: 503 });
   }
 
   const limited = rateLimit(

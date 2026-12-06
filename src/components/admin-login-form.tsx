@@ -43,7 +43,8 @@ export function AdminLoginForm() {
       <div className="space-y-1">
         <h1 className="font-display text-3xl tracking-tight">Admin login</h1>
         <p className="text-sm text-muted-foreground">
-          Use the admin username and password you saved for this app.
+          Use the admin username and password you saved for this app. They work
+          on the published site, not on the local preview.
         </p>
       </div>
 
