@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -14,10 +15,13 @@ type CartContextValue = {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  bump: number;
+  lastAddedName: string | null;
   addItem: (cake: Cake, quantity?: number) => void;
   updateQuantity: (cakeId: string, quantity: number) => void;
   removeItem: (cakeId: string) => void;
   clearCart: () => void;
+  getQuantity: (cakeId: string) => number;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -26,6 +30,8 @@ const STORAGE_KEY = "kcym-vaduthala-cart";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [bump, setBump] = useState(0);
+  const [lastAddedName, setLastAddedName] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -46,6 +52,30 @@ export function CartProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, ready]);
 
+  const addItem = useCallback((cake: Cake, quantity = 1) => {
+    setItems((current) => {
+      const existing = current.find((item) => item.cakeId === cake.id);
+      if (existing) {
+        return current.map((item) =>
+          item.cakeId === cake.id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item,
+        );
+      }
+      return [
+        ...current,
+        {
+          cakeId: cake.id,
+          name: cake.name,
+          price: cake.price,
+          quantity,
+        },
+      ];
+    });
+    setLastAddedName(cake.name);
+    setBump((value) => value + 1);
+  }, []);
+
   const value = useMemo<CartContextValue>(() => {
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = items.reduce(
@@ -57,27 +87,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
-      addItem: (cake, quantity = 1) => {
-        setItems((current) => {
-          const existing = current.find((item) => item.cakeId === cake.id);
-          if (existing) {
-            return current.map((item) =>
-              item.cakeId === cake.id
-                ? { ...item, quantity: item.quantity + quantity }
-                : item,
-            );
-          }
-          return [
-            ...current,
-            {
-              cakeId: cake.id,
-              name: cake.name,
-              price: cake.price,
-              quantity,
-            },
-          ];
-        });
-      },
+      bump,
+      lastAddedName,
+      addItem,
       updateQuantity: (cakeId, quantity) => {
         setItems((current) =>
           current
@@ -91,8 +103,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setItems((current) => current.filter((item) => item.cakeId !== cakeId));
       },
       clearCart: () => setItems([]),
+      getQuantity: (cakeId) =>
+        items.find((item) => item.cakeId === cakeId)?.quantity ?? 0,
     };
-  }, [items]);
+  }, [addItem, bump, items, lastAddedName]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Sora } from "next/font/google";
 import { CartProvider } from "@/lib/cart-context";
+import { ToastProvider } from "@/components/toast-context";
+import { MobileNav } from "@/components/mobile-nav";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -31,8 +33,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${display.variable} ${body.variable} font-body`}>
         <CartProvider>
-          <SiteHeader />
-          <main>{children}</main>
+          <ToastProvider>
+            <SiteHeader />
+            <main className="pb-24 md:pb-0">{children}</main>
+            <MobileNav />
+          </ToastProvider>
         </CartProvider>
       </body>
     </html>

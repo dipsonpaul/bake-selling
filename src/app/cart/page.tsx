@@ -12,12 +12,14 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto flex min-h-[70vh] w-full max-w-3xl flex-col items-start justify-center gap-4 px-4 py-16 sm:px-6">
-        <h1 className="font-display text-4xl tracking-tight">Your cart is empty</h1>
+      <div className="mx-auto flex min-h-[70vh] w-full max-w-3xl flex-col items-start justify-center gap-4 px-4 pb-28 pt-12 sm:px-6 md:pb-16">
+        <h1 className="font-display text-3xl tracking-tight sm:text-4xl">
+          Your cart is empty
+        </h1>
         <p className="text-muted-foreground">
-          Add a cake from the menu to start an order.
+          Go to Menu, tap Add to cart on a cake, then come back here to checkout.
         </p>
-        <Button asChild>
+        <Button asChild className="w-full sm:w-auto">
           <Link href="/#menu">Browse cakes</Link>
         </Button>
       </div>
@@ -25,11 +27,11 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-10 sm:px-6 sm:py-16 md:pb-16">
       <div className="mb-8 space-y-2">
-        <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Cart</h1>
-        <p className="text-muted-foreground">
-          Review your cakes, then continue to checkout.
+        <h1 className="font-display text-3xl tracking-tight sm:text-5xl">Cart</h1>
+        <p className="text-sm text-muted-foreground sm:text-base">
+          These cakes are ready. Continue to checkout to save the order in Excel.
         </p>
       </div>
 
@@ -94,7 +96,7 @@ export default function CartPage() {
           <p className="text-sm text-muted-foreground">Subtotal</p>
           <p className="font-display text-3xl tracking-tight">{formatInr(subtotal)}</p>
         </div>
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="w-full sm:w-auto">
           <Link href="/checkout">Continue to checkout</Link>
         </Button>
       </div>

@@ -85,6 +85,10 @@
   .float-soft {
     animation: float-soft 6s ease-in-out infinite;
   }
+
+  .cart-bump {
+    animation: cart-bump 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @keyframes reveal-up {
@@ -114,5 +118,17 @@
   }
   50% {
     transform: translateY(-8px);
+  }
+}
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
   }
 }

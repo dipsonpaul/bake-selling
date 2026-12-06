@@ -91,10 +91,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 pb-28 pt-10 sm:gap-10 sm:px-6 sm:py-16 md:pb-16 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
         <div className="mb-8 space-y-2">
-          <h1 className="font-display text-4xl tracking-tight sm:text-5xl">Checkout</h1>
+          <h1 className="font-display text-3xl tracking-tight sm:text-5xl">Checkout</h1>
           <p className="text-muted-foreground">
             Pre-order before 20 December. This order is saved into the unit Excel sheet.
           </p>
