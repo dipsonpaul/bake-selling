@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import type { Cake } from "@/lib/types";
 import { useCart } from "@/lib/cart-context";
 import { useToast } from "@/components/toast-context";
@@ -13,8 +13,9 @@ import { Button } from "@/components/ui/button";
 export function CakeCard({ cake }: { cake: Cake }) {
   const { addItem, getQuantity } = useCart();
   const { showToast } = useToast();
+  const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
-  const quantity = getQuantity(cake.id);
+  const inCart = getQuantity(cake.id);
 
   useEffect(() => {
     if (!justAdded) return;
@@ -23,13 +24,14 @@ export function CakeCard({ cake }: { cake: Cake }) {
   }, [justAdded]);
 
   function handleAdd() {
-    addItem(cake);
+    addItem(cake, qty);
     setJustAdded(true);
     showToast({
-      message: `${cake.name} added to cart`,
+      message: `${cake.name} ×${qty} added to cart`,
       href: "/cart",
-      hrefLabel: "View cart →",
+      hrefLabel: "Finish order in cart →",
     });
+    setQty(1);
   }
 
   return (
@@ -47,9 +49,9 @@ export function CakeCard({ cake }: { cake: Cake }) {
             Popular
           </Badge>
         ) : null}
-        {quantity > 0 ? (
+        {inCart > 0 ? (
           <Badge className="absolute right-3 top-3 bg-white text-primary">
-            In cart ×{quantity}
+            In cart ×{inCart}
           </Badge>
         ) : null}
       </div>
@@ -72,24 +74,51 @@ export function CakeCard({ cake }: { cake: Cake }) {
           </p>
         </div>
 
-        <Button
-          className="mt-auto w-full"
-          size="lg"
-          onClick={handleAdd}
-          aria-label={`Add ${cake.name} to cart`}
-        >
-          {justAdded ? (
-            <>
-              <Check className="size-4" />
-              Added to cart
-            </>
-          ) : (
-            <>
-              <ShoppingBag className="size-4" />
-              Add to cart
-            </>
-          )}
-        </Button>
+        <div className="mt-auto space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-medium text-foreground">Quantity</p>
+            <div className="flex items-center rounded-lg border border-border bg-background">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setQty((value) => Math.max(1, value - 1))}
+                aria-label="Decrease quantity"
+              >
+                <Minus className="size-4" />
+              </Button>
+              <span className="w-8 text-center text-sm font-semibold">{qty}</span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setQty((value) => Math.min(20, value + 1))}
+                aria-label="Increase quantity"
+              >
+                <Plus className="size-4" />
+              </Button>
+            </div>
+          </div>
+
+          <Button
+            className="w-full"
+            size="lg"
+            onClick={handleAdd}
+            aria-label={`Add ${qty} ${cake.name} to cart`}
+          >
+            {justAdded ? (
+              <>
+                <Check className="size-4" />
+                Added
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="size-4" />
+                Add {qty} to cart
+              </>
+            )}
+          </Button>
+        </div>
       </div>
     </article>
   );

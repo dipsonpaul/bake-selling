@@ -29,9 +29,12 @@ export default function CartPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-28 pt-10 sm:px-6 sm:py-16 md:pb-16">
       <div className="mb-8 space-y-2">
-        <h1 className="font-display text-3xl tracking-tight sm:text-5xl">Cart</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+          Step 2 of 3 · Cart
+        </p>
+        <h1 className="font-display text-3xl tracking-tight sm:text-5xl">Your cart</h1>
         <p className="text-sm text-muted-foreground sm:text-base">
-          These cakes are ready. Continue to checkout to save the order in Excel.
+          Check quantity, then continue to finish the order.
         </p>
       </div>
 
@@ -97,7 +100,7 @@ export default function CartPage() {
           <p className="font-display text-3xl tracking-tight">{formatInr(subtotal)}</p>
         </div>
         <Button asChild size="lg" className="w-full sm:w-auto">
-          <Link href="/checkout">Continue to checkout</Link>
+          <Link href="/checkout">Continue to finish order</Link>
         </Button>
       </div>
     </div>

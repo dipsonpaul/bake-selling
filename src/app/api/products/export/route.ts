@@ -1,16 +1,16 @@
-import { getProductsWorkbookBuffer } from "@/lib/excel-store";
-import { privateCacheHeaders, requireSignedIn } from "@/lib/auth";
+import { requireAdmin } from "@/lib/admin-auth";
+import { getProductsWorkbookBuffer } from "@/lib/product-store";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  const identity = await requireSignedIn(request);
-  if (identity instanceof Response) return identity;
+  const admin = await requireAdmin(request);
+  if (admin instanceof Response) return admin;
 
   const buffer = await getProductsWorkbookBuffer();
   return new Response(new Uint8Array(buffer), {
     headers: {
-      ...privateCacheHeaders,
+      "Cache-Control": "private, no-store",
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition":

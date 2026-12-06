@@ -7,7 +7,7 @@ export const CONTACT_PHONES = [
   { label: "74168 58325", href: "tel:7416858325" },
 ] as const;
 
-export const cakes: Cake[] = [
+export const DEFAULT_CAKES: Cake[] = [
   {
     id: "plum-800",
     name: "Plum Cake 800g",
@@ -66,10 +66,6 @@ export const cakes: Cake[] = [
     image: "/cakes/date-carrot.jpg",
   },
 ];
-
-export function getCake(id: string) {
-  return cakes.find((cake) => cake.id === id);
-}
 
 export function isOrderingOpen(today = new Date()) {
   const deadline = new Date(`${ORDER_DEADLINE}T23:59:59+05:30`);

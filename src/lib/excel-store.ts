@@ -1,14 +1,13 @@
 import "server-only";
 
-import { mkdir, access } from "node:fs/promises";
+import { access, mkdir } from "node:fs/promises";
 import path from "node:path";
 import ExcelJS from "exceljs";
-import { cakes } from "@/lib/cakes";
+import { ensureProductWorkbook } from "@/lib/product-store";
 import type { Order } from "@/lib/types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const ORDERS_FILE = path.join(DATA_DIR, "orders.xlsx");
-const PRODUCTS_FILE = path.join(DATA_DIR, "products.xlsx");
 
 const ORDER_HEADERS = [
   "Order ID",
@@ -46,40 +45,6 @@ function styleHeader(row: ExcelJS.Row) {
     fgColor: { argb: "FF7A2F45" },
   };
   row.alignment = { vertical: "middle" };
-}
-
-export async function ensureProductWorkbook() {
-  await ensureDataDir();
-  if (await fileExists(PRODUCTS_FILE)) return PRODUCTS_FILE;
-
-  const workbook = new ExcelJS.Workbook();
-  workbook.creator = "KCYM Vaduthala";
-  const sheet = workbook.addWorksheet("Products");
-  sheet.columns = [
-    { header: "Product ID", key: "id", width: 22 },
-    { header: "Name", key: "name", width: 24 },
-    { header: "Flavor", key: "flavor", width: 18 },
-    { header: "Serves", key: "serves", width: 12 },
-    { header: "Price (INR)", key: "price", width: 14 },
-    { header: "Description", key: "description", width: 56 },
-    { header: "Popular", key: "popular", width: 10 },
-  ];
-  styleHeader(sheet.getRow(1));
-
-  for (const cake of cakes) {
-    sheet.addRow({
-      id: cake.id,
-      name: cake.name,
-      flavor: cake.flavor,
-      serves: cake.serves,
-      price: cake.price,
-      description: cake.description,
-      popular: cake.popular ? "Yes" : "No",
-    });
-  }
-
-  await workbook.xlsx.writeFile(PRODUCTS_FILE);
-  return PRODUCTS_FILE;
 }
 
 async function createEmptyOrdersWorkbook() {
@@ -211,18 +176,9 @@ export async function getOrdersWorkbookBuffer() {
   await ensureOrdersWorkbook();
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(ORDERS_FILE);
-  const buffer = await workbook.xlsx.writeBuffer();
-  return Buffer.from(buffer);
-}
-
-export async function getProductsWorkbookBuffer() {
-  await ensureProductWorkbook();
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(PRODUCTS_FILE);
-  const buffer = await workbook.xlsx.writeBuffer();
-  return Buffer.from(buffer);
+  return Buffer.from(await workbook.xlsx.writeBuffer());
 }
 
 export function getDataPaths() {
-  return { ordersFile: ORDERS_FILE, productsFile: PRODUCTS_FILE, dataDir: DATA_DIR };
+  return { ordersFile: ORDERS_FILE, dataDir: DATA_DIR };
 }

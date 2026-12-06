@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { BrandLogo } from "@/components/brand-logo";
@@ -9,8 +10,10 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const { itemCount, bump } = useCart();
   const [pulse, setPulse] = useState(false);
+  const isAdmin = pathname.startsWith("/admin");
 
   useEffect(() => {
     if (bump === 0) return;
@@ -29,39 +32,39 @@ export function SiteHeader() {
         >
           <BrandLogo size={36} priority className="ring-1 ring-border/70" />
           <span className="truncate font-display text-lg tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
-            Jingle Bakes
+            {isAdmin ? "Admin" : "Jingle Bakes"}
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-3">
-          <Link
-            href="/#menu"
-            className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:inline"
-          >
-            Menu
-          </Link>
-          <Link
-            href="/admin"
-            className="hidden rounded-md px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent md:inline"
-          >
-            Admin
-          </Link>
-          <Button
-            asChild
-            variant="outline"
-            className={cn("relative", pulse && "cart-bump border-primary")}
-          >
-            <Link href="/cart" aria-label={`Cart with ${itemCount} items`}>
-              <ShoppingBag className="size-4" />
-              <span className="text-sm">Cart</span>
-              {itemCount > 0 ? (
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-md bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
-                  {itemCount}
-                </span>
-              ) : null}
+        {!isAdmin ? (
+          <nav className="flex items-center gap-1.5 sm:gap-3">
+            <Link
+              href="/#menu"
+              className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground md:inline"
+            >
+              Menu
             </Link>
+            <Button
+              asChild
+              variant="outline"
+              className={cn("relative", pulse && "cart-bump border-primary")}
+            >
+              <Link href="/cart" aria-label={`Cart with ${itemCount} items`}>
+                <ShoppingBag className="size-4" />
+                <span className="text-sm">Cart</span>
+                {itemCount > 0 ? (
+                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-md bg-primary px-1 text-[11px] font-semibold text-primary-foreground">
+                    {itemCount}
+                  </span>
+                ) : null}
+              </Link>
+            </Button>
+          </nav>
+        ) : (
+          <Button asChild variant="outline">
+            <Link href="/">Back to shop</Link>
           </Button>
-        </nav>
+        )}
       </div>
     </header>
   );

@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cakes, CONTACT_PHONES, ORDER_DEADLINE } from "@/lib/cakes";
+import { CONTACT_PHONES, ORDER_DEADLINE } from "@/lib/default-cakes";
+import { listProducts } from "@/lib/product-store";
 import { BrandLogo } from "@/components/brand-logo";
 import { CakeCard } from "@/components/cake-card";
 import { Button } from "@/components/ui/button";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const cakes = await listProducts();
   const deadlineLabel = new Date(`${ORDER_DEADLINE}T00:00:00+05:30`).toLocaleDateString(
     "en-IN",
     { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" },
@@ -44,11 +48,11 @@ export default function HomePage() {
               className="reveal-up max-w-md text-sm text-white/85 sm:text-lg"
               style={{ animationDelay: "120ms" }}
             >
-              Tap Add to cart, then open Cart to checkout. Pre-order before{" "}
-              {deadlineLabel}.
+              Choose quantity, add to cart, then finish your order in checkout.
+              Pre-order before {deadlineLabel}.
             </p>
             <div
-              className="reveal-up flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap"
+              className="reveal-up flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row"
               style={{ animationDelay: "200ms" }}
             >
               <Button asChild size="lg" className="w-full bg-white text-primary hover:bg-white/90 sm:w-auto">
@@ -63,7 +67,9 @@ export default function HomePage() {
                 variant="outline"
                 className="w-full border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white sm:w-auto"
               >
-                <Link href="/admin">Admin / Excel</Link>
+                <a href={`https://wa.me/91${CONTACT_PHONES[0].href.replace("tel:", "")}`}>
+                  WhatsApp order
+                </a>
               </Button>
             </div>
           </div>
@@ -73,14 +79,13 @@ export default function HomePage() {
       <section id="menu" className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-20">
         <div className="mb-8 max-w-2xl space-y-3 sm:mb-10">
           <p className="text-xs uppercase tracking-[0.2em] text-primary">
-            Jingle Bakes menu
+            How to order
           </p>
           <h2 className="font-display text-3xl tracking-tight sm:text-5xl">
-            Christmas cakes to pre-order
+            1. Pick qty · 2. Add cart · 3. Finish order
           </h2>
           <p className="text-sm text-muted-foreground sm:text-base">
-            Tap <span className="font-semibold text-foreground">Add to cart</span>.
-            A message will confirm it. Then open Cart to checkout.
+            Set quantity on each cake, tap Add to cart, open Cart, then checkout.
             Call {CONTACT_PHONES.map((phone) => phone.label).join(" / ")}.
           </p>
         </div>
@@ -95,28 +100,6 @@ export default function HomePage() {
               <CakeCard cake={cake} />
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="border-t border-border/70 bg-white/50">
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-12 sm:grid-cols-[1.2fr_0.8fr] sm:gap-8 sm:px-6 sm:py-14">
-          <div className="space-y-3">
-            <h2 className="font-display text-2xl tracking-tight sm:text-4xl">
-              Admin: view orders & Excel
-            </h2>
-            <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
-              Organizers open Admin to see every order and download{" "}
-              <span className="font-medium text-foreground">orders.xlsx</span>.
-            </p>
-          </div>
-          <div className="flex items-end justify-start sm:justify-end">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href="/admin">
-                Open admin panel
-                <ArrowRight className="size-4" />
-              </Link>
-            </Button>
-          </div>
         </div>
       </section>
     </div>

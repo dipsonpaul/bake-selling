@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/admin-auth";
 import { appendOrder, listOrders } from "@/lib/excel-store";
-import { getCake, isOrderingOpen } from "@/lib/cakes";
-import { privateCacheHeaders, requireSignedIn } from "@/lib/auth";
+import { getProduct } from "@/lib/product-store";
+import { isOrderingOpen } from "@/lib/default-cakes";
 import { clientKeyFromRequest, rateLimit } from "@/lib/rate-limit";
 import type { Order, OrderItem } from "@/lib/types";
 
 export const runtime = "nodejs";
 
 const MAX_LINE_ITEMS = 8;
-const MAX_QTY_PER_ITEM = 10;
+const MAX_QTY_PER_ITEM = 20;
 
 type OrderPayload = {
   customerName?: string;
@@ -25,28 +26,25 @@ function badRequest(message: string) {
 }
 
 export async function GET(request: Request) {
-  const identity = await requireSignedIn(request);
-  if (identity instanceof Response) return identity;
+  const admin = await requireAdmin(request);
+  if (admin instanceof Response) return admin;
 
   const orders = await listOrders();
   return NextResponse.json(
     { orders },
-    { headers: privateCacheHeaders },
+    { headers: { "Cache-Control": "private, no-store" } },
   );
 }
 
 export async function POST(request: Request) {
-  const identity = await requireSignedIn(request);
-  if (identity instanceof Response) return identity;
-
   const limited = rateLimit(
-    `order:${identity.sub}:${clientKeyFromRequest(request)}`,
-    8,
+    `order:${clientKeyFromRequest(request)}`,
+    12,
     60 * 60 * 1000,
   );
   if (!limited.ok) {
     return NextResponse.json(
-      { error: "Too many orders from this account. Try again later." },
+      { error: "Too many orders right now. Please try again later." },
       { status: 429 },
     );
   }
@@ -82,7 +80,7 @@ export async function POST(request: Request) {
 
   const items: OrderItem[] = [];
   for (const raw of rawItems) {
-    const cake = getCake(raw.cakeId);
+    const cake = await getProduct(raw.cakeId);
     const quantity = Number(raw.quantity);
     if (!cake) return badRequest(`Unknown cake: ${raw.cakeId}`);
     if (
@@ -117,9 +115,5 @@ export async function POST(request: Request) {
   };
 
   await appendOrder(order);
-
-  return NextResponse.json(
-    { order },
-    { status: 201, headers: privateCacheHeaders },
-  );
+  return NextResponse.json({ order }, { status: 201 });
 }

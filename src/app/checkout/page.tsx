@@ -4,7 +4,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
-import { ORDER_DEADLINE } from "@/lib/cakes";
+import { ORDER_DEADLINE } from "@/lib/default-cakes";
 import { formatInr } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -93,10 +93,13 @@ export default function CheckoutPage() {
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-8 px-4 pb-28 pt-10 sm:gap-10 sm:px-6 sm:py-16 md:pb-16 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
-        <div className="mb-8 space-y-2">
+        <div className="mb-6 space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+            Step 3 of 3 · Finish order
+          </p>
           <h1 className="font-display text-3xl tracking-tight sm:text-5xl">Checkout</h1>
-          <p className="text-muted-foreground">
-            Pre-order before 20 December. This order is saved into the unit Excel sheet.
+          <p className="text-sm text-muted-foreground sm:text-base">
+            Enter delivery details to complete your Jingle Bakes order. It is saved to Excel for KCYM.
           </p>
         </div>
 
@@ -196,7 +199,7 @@ export default function CheckoutPage() {
           ) : null}
 
           <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitting}>
-            {submitting ? "Saving to Excel…" : "Place order"}
+            {submitting ? "Finishing order…" : "Finish order"}
           </Button>
         </form>
       </div>

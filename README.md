@@ -1,15 +1,32 @@
 # Jingle Bakes — KCYM Vaduthala
 
-Christmas cake pre-order site for KCYM Sacred Heart Church, Vaduthala. Customers browse cakes, checkout online, and every order is stored in an Excel workbook.
+Christmas cake pre-order site for KCYM Sacred Heart Church, Vaduthala.
 
-## Excel sheet
+## Customer flow
 
-| File | Purpose |
-| --- | --- |
-| `data/orders.xlsx` | One row per customer order |
-| `data/products.xlsx` | Cake catalog snapshot |
+1. Set quantity on a cake  
+2. Add to cart  
+3. Cart → Checkout → Finish order  
 
-Download from **Orders → Download orders** (signed-in private/team viewers only).
+## Admin (hidden)
+
+Open `/admin` and sign in with username + password.
+
+Local sample login (when secrets are unset):
+
+- Username: `admin`
+- Password: `jinglebakes2026`
+
+Admin can:
+
+- View orders
+- Download orders/products Excel
+- Add / edit / delete products
+
+## Excel files
+
+- `data/orders.xlsx`
+- `data/products.xlsx`
 
 ## Run locally
 
@@ -17,9 +34,3 @@ Download from **Orders → Download orders** (signed-in private/team viewers onl
 npm install
 npm run dev
 ```
-
-Open [http://localhost:4317](http://localhost:4317). Locally, Cursor identity is simulated so order APIs work in development.
-
-## Publish notes
-
-Publish as **private** or **team** so order APIs and Excel downloads require Cursor sign-in. Public publish would leave customer records unprotected.
