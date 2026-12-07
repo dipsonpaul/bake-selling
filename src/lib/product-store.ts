@@ -1,26 +1,13 @@
 import "server-only";
 
-import { access, mkdir } from "node:fs/promises";
-import path from "node:path";
 import ExcelJS from "exceljs";
 import type { Cake } from "@/lib/types";
 import { DEFAULT_CAKES } from "@/lib/default-cakes";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const PRODUCTS_FILE = path.join(DATA_DIR, "products.xlsx");
-
-async function ensureDataDir() {
-  await mkdir(DATA_DIR, { recursive: true });
-}
-
-async function fileExists(filePath: string) {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
+import {
+  ensureDataDir,
+  fileExists,
+  getProductsFilePath,
+} from "@/lib/data-dir";
 
 function styleHeader(row: ExcelJS.Row) {
   row.font = { bold: true, color: { argb: "FFFFFFFF" } };
@@ -38,6 +25,27 @@ function slugify(input: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
     .slice(0, 48);
+}
+
+function parseProductsSheet(sheet: ExcelJS.Worksheet): Cake[] {
+  const products: Cake[] = [];
+  sheet.eachRow((row, rowNumber) => {
+    if (rowNumber === 1) return;
+    const id = String(row.getCell(1).value ?? "").trim();
+    const name = String(row.getCell(2).value ?? "").trim();
+    if (!id || !name || id === "Product ID") return;
+    products.push({
+      id,
+      name,
+      flavor: String(row.getCell(3).value ?? "").trim() || "Cake",
+      serves: String(row.getCell(4).value ?? "").trim() || "1",
+      price: Number(row.getCell(5).value ?? 0) || 0,
+      description: String(row.getCell(6).value ?? "").trim(),
+      image: String(row.getCell(7).value ?? "").trim() || "/cakes/plum-box.jpg",
+      popular: String(row.getCell(8).value ?? "").toLowerCase().startsWith("y"),
+    });
+  });
+  return products;
 }
 
 async function writeProducts(products: Cake[]) {
@@ -70,43 +78,31 @@ async function writeProducts(products: Cake[]) {
     });
   }
 
-  await workbook.xlsx.writeFile(PRODUCTS_FILE);
+  await workbook.xlsx.writeFile(getProductsFilePath());
 }
 
 export async function ensureProductWorkbook() {
   await ensureDataDir();
-  if (!(await fileExists(PRODUCTS_FILE))) {
+  const productsFile = getProductsFilePath();
+  if (!(await fileExists(productsFile))) {
     await writeProducts(DEFAULT_CAKES);
   }
-  return PRODUCTS_FILE;
+  return productsFile;
 }
 
 export async function listProducts(): Promise<Cake[]> {
-  await ensureProductWorkbook();
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(PRODUCTS_FILE);
-  const sheet = workbook.getWorksheet("Products") ?? workbook.worksheets[0];
-  if (!sheet) return [];
-
-  const products: Cake[] = [];
-  sheet.eachRow((row, rowNumber) => {
-    if (rowNumber === 1) return;
-    const id = String(row.getCell(1).value ?? "").trim();
-    const name = String(row.getCell(2).value ?? "").trim();
-    if (!id || !name || id === "Product ID") return;
-    products.push({
-      id,
-      name,
-      flavor: String(row.getCell(3).value ?? "").trim() || "Cake",
-      serves: String(row.getCell(4).value ?? "").trim() || "1",
-      price: Number(row.getCell(5).value ?? 0) || 0,
-      description: String(row.getCell(6).value ?? "").trim(),
-      image: String(row.getCell(7).value ?? "").trim() || "/cakes/plum-box.jpg",
-      popular: String(row.getCell(8).value ?? "").toLowerCase().startsWith("y"),
-    });
-  });
-
-  return products;
+  try {
+    const productsFile = await ensureProductWorkbook();
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.readFile(productsFile);
+    const sheet = workbook.getWorksheet("Products") ?? workbook.worksheets[0];
+    if (!sheet) return DEFAULT_CAKES;
+    const products = parseProductsSheet(sheet);
+    return products.length > 0 ? products : DEFAULT_CAKES;
+  } catch (error) {
+    console.error("[product-store] Falling back to DEFAULT_CAKES:", error);
+    return DEFAULT_CAKES;
+  }
 }
 
 export async function getProduct(id: string) {
@@ -164,12 +160,17 @@ export async function deleteProduct(id: string) {
 }
 
 export async function getProductsWorkbookBuffer() {
-  await ensureProductWorkbook();
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(PRODUCTS_FILE);
-  return Buffer.from(await workbook.xlsx.writeBuffer());
+  try {
+    const productsFile = await ensureProductWorkbook();
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.readFile(productsFile);
+    return Buffer.from(await workbook.xlsx.writeBuffer());
+  } catch {
+    await writeProducts(DEFAULT_CAKES);
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.readFile(getProductsFilePath());
+    return Buffer.from(await workbook.xlsx.writeBuffer());
+  }
 }
 
-export function getProductsFilePath() {
-  return PRODUCTS_FILE;
-}
+export { getProductsFilePath };

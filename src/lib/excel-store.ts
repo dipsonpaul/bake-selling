@@ -1,13 +1,14 @@
 import "server-only";
 
-import { access, mkdir } from "node:fs/promises";
-import path from "node:path";
 import ExcelJS from "exceljs";
 import { ensureProductWorkbook } from "@/lib/product-store";
+import {
+  ensureDataDir,
+  fileExists,
+  getDataDir,
+  getOrdersFilePath,
+} from "@/lib/data-dir";
 import type { Order } from "@/lib/types";
-
-const DATA_DIR = path.join(process.cwd(), "data");
-const ORDERS_FILE = path.join(DATA_DIR, "orders.xlsx");
 
 const ORDER_HEADERS = [
   "Order ID",
@@ -23,19 +24,6 @@ const ORDER_HEADERS = [
   "Subtotal (INR)",
   "Status",
 ] as const;
-
-async function ensureDataDir() {
-  await mkdir(DATA_DIR, { recursive: true });
-}
-
-async function fileExists(filePath: string) {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function styleHeader(row: ExcelJS.Row) {
   row.font = { bold: true, color: { argb: "FFFFFFFF" } };
@@ -57,17 +45,18 @@ async function createEmptyOrdersWorkbook() {
     width: header === "Items" || header === "Address" || header === "Notes" ? 42 : 18,
   }));
   styleHeader(sheet.getRow(1));
-  await workbook.xlsx.writeFile(ORDERS_FILE);
+  await workbook.xlsx.writeFile(getOrdersFilePath());
   return workbook;
 }
 
 export async function ensureOrdersWorkbook() {
   await ensureDataDir();
-  if (!(await fileExists(ORDERS_FILE))) {
+  const ordersFile = getOrdersFilePath();
+  if (!(await fileExists(ordersFile))) {
     return createEmptyOrdersWorkbook();
   }
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(ORDERS_FILE);
+  await workbook.xlsx.readFile(ordersFile);
   return workbook;
 }
 
@@ -129,19 +118,24 @@ function rowToOrder(row: ExcelJS.Row): Order | null {
 }
 
 export async function listOrders(): Promise<Order[]> {
-  await ensureProductWorkbook();
-  const workbook = await ensureOrdersWorkbook();
-  const sheet = workbook.getWorksheet("Orders") ?? workbook.worksheets[0];
-  if (!sheet) return [];
+  try {
+    await ensureProductWorkbook();
+    const workbook = await ensureOrdersWorkbook();
+    const sheet = workbook.getWorksheet("Orders") ?? workbook.worksheets[0];
+    if (!sheet) return [];
 
-  const orders: Order[] = [];
-  sheet.eachRow((row, rowNumber) => {
-    if (rowNumber === 1) return;
-    const order = rowToOrder(row);
-    if (order) orders.push(order);
-  });
+    const orders: Order[] = [];
+    sheet.eachRow((row, rowNumber) => {
+      if (rowNumber === 1) return;
+      const order = rowToOrder(row);
+      if (order) orders.push(order);
+    });
 
-  return orders.reverse();
+    return orders.reverse();
+  } catch (error) {
+    console.error("[excel-store] Could not list orders:", error);
+    return [];
+  }
 }
 
 export async function appendOrder(order: Order) {
@@ -167,7 +161,7 @@ export async function appendOrder(order: Order) {
     order.status,
   ]);
 
-  await workbook.xlsx.writeFile(ORDERS_FILE);
+  await workbook.xlsx.writeFile(getOrdersFilePath());
   return order;
 }
 
@@ -175,10 +169,10 @@ export async function getOrdersWorkbookBuffer() {
   await ensureProductWorkbook();
   await ensureOrdersWorkbook();
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(ORDERS_FILE);
+  await workbook.xlsx.readFile(getOrdersFilePath());
   return Buffer.from(await workbook.xlsx.writeBuffer());
 }
 
 export function getDataPaths() {
-  return { ordersFile: ORDERS_FILE, dataDir: DATA_DIR };
+  return { ordersFile: getOrdersFilePath(), dataDir: getDataDir() };
 }
